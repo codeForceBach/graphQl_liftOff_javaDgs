@@ -1,0 +1,40 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '4.0.7'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.liftOff_JavaDgs'
+version = '0.0.1-SNAPSHOT'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(17)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+ext {
+	set('netflixDgsVersion', "11.1.0")
+}
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-webservices'
+	implementation 'com.netflix.graphql.dgs:graphql-dgs-spring-graphql-starter'
+	testImplementation 'org.springframework.boot:spring-boot-starter-webservices-test'
+	testImplementation 'com.netflix.graphql.dgs:graphql-dgs-spring-graphql-starter-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+dependencyManagement {
+	imports {
+		mavenBom "com.netflix.graphql.dgs:graphql-dgs-platform-dependencies:${netflixDgsVersion}"
+	}
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}
